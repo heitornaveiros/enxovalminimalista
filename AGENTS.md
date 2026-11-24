@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the sales page as a single scrolling index route, with in-page offer navigation, because the brief explicitly requests a landing page with smooth scrolling to the offer.
+- Keep commercial values and checkout destination in a shared browser-safe offer module, so the page and rule tests use the same conditions.
+- Store page media as CDN asset pointers to avoid committing binary imagery.

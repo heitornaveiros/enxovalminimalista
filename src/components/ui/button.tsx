@@ -9,6 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        purchase: "purchase-button bg-primary text-primary-foreground hover:bg-primary-hover",
+        navigation: "border border-primary/40 bg-transparent text-primary hover:bg-accent",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
