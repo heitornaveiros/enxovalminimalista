@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { offer } from "@/lib/offer";
 
 describe("Condições da oferta", () => {
-  it("custa R$ 37 em vez de R$ 97", () => {
-    expect(offer.price).toBe(37);
+  it("custa R$ 57 em vez de R$ 97", () => {
+    expect(offer.price).toBe(57);
     expect(offer.originalPrice).toBe(97);
   });
   it("oferece quatro parcelas de R$ 9,90", () => {

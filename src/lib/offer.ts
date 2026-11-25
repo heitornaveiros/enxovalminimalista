@@ -1,6 +1,6 @@
 export const offer = {
   originalPrice: 97,
-  price: 37,
+  price: 57,
   installments: 4,
   installmentPrice: 9.9,
   guaranteeDays: 7,
