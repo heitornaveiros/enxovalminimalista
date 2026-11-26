@@ -1,5 +1,5 @@
 import { META_PIXEL_ID, preenchido } from "@/config";
-import { canTrack, onConsentChange } from "@/lib/consent";
+import { readChoice, onConsentChange } from "@/lib/consent";
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[][]; loaded: boolean; version: string; push: unknown };
 let loaded = false;
@@ -22,8 +22,8 @@ function loadPixel() {
 
 /** Carrega o Pixel só com permissão de publicidade; chame em useEffect. */
 export function startPixel() {
-  void canTrack("advertising").then(ok => ok && loadPixel());
-  return onConsentChange(() => void canTrack("advertising").then(ok => ok && loadPixel()));
+  readChoice("advertising") === "granted" && loadPixel();
+  return onConsentChange(() => readChoice("advertising") === "granted" && loadPixel());
 }
 
 export function trackPixel(event: "ViewContent" | "InitiateCheckout") {
