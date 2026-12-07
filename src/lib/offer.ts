@@ -8,11 +8,7 @@ export const offer = {
   accessMonths: MESES_DE_ACESSO,
   guaranteeDays: 7,
   potentialSavings: 4000,
-  /**
-   * Preço "De" riscado. Só preencha com um valor que já foi cobrado de verdade
-   * (regra 5 do CLAUDE.md). null = a linha não aparece.
-   */
-  originalPrice: null as number | null,
+  // Sem preço "De" riscado: nenhum outro preço foi cobrado (decisão de 07/12/2026, regra 5 do CLAUDE.md).
 };
 
 export const purchaseLabel = `Quero meu acesso por ${PRECO_VISTA}`;

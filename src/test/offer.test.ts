@@ -9,7 +9,7 @@ describe("Condições da oferta", () => {
   it("sem parcelamento configurado", () => expect(offer.installmentsLabel).toBe(""));
   it("acesso de 12 meses", () => expect(offer.accessMonths).toBe(12));
   it("oferece sete dias de garantia", () => expect(offer.guaranteeDays).toBe(7));
-  it("sem preço riscado até haver prova de que foi praticado", () => expect(offer.originalPrice).toBeNull());
+  it("sem preço riscado (nenhum outro preço foi cobrado)", () => expect("originalPrice" in offer).toBe(false));
 });
 
 describe("Link do checkout", () => {
