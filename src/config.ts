@@ -11,10 +11,8 @@ export const RAZAO_SOCIAL_CNPJ = "[RAZÃO SOCIAL · CNPJ]";
 export const INSTAGRAM = "[@seuninhosereno]";
 export const MOSTRAR_DEPOIMENTOS = false;
 
-// Fotos: cole a URL quando tiver. Vazio = a página usa o exemplo ilustrativo
-// (print do app) ou esconde a seção (foto dos criadores).
+// Foto: cole a URL quando tiver. Vazio = a seção "Quem criou" fica sem foto.
 export const FOTO_CRIADORES = "";
-export const PRINT_APP = "";
 // A seção "Quem criou" só aparece quando os nomes estiverem preenchidos.
 export const CRIADORES = {
   nomes: "[Nomes do casal]",
