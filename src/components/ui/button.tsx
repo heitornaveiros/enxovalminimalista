@@ -9,8 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Ninho Sereno (design-system/componentes.md): primário terracota escura, contorno em cinza contorno.
         purchase: "purchase-button bg-primary text-primary-foreground hover:bg-primary-hover",
-        navigation: "border border-primary/40 bg-transparent text-primary hover:bg-accent",
+        navigation: "border-[1.5px] border-input bg-card text-foreground hover:border-foreground",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
