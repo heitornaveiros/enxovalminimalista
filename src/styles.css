@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -20,36 +20,44 @@
   --color-muted: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--primary);
+  --color-accent-foreground: var(--primary-text);
+  --color-primary-text: var(--primary-text);
   --color-border: var(--border);
-  --color-input: var(--border);
-  --color-ring: var(--primary);
-  --color-destructive: var(--warm);
-  --color-destructive-foreground: var(--foreground);
+  --color-input: var(--input);
+  --color-ring: var(--primary-text);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: oklch(1 0 0);
   --color-warm: var(--warm);
   --color-warm-soft: var(--warm-soft);
   --color-overlay: var(--overlay);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
+/* Design system Ninho Sereno v1.0 (design-system/tokens.css, aprovado em 07/12/2026). */
 :root {
-  --background: oklch(0.971 0.007 88);
-  --foreground: oklch(0.295 0.004 85);
-  --card: oklch(1 0 0);
-  --primary: oklch(0.565 0.045 153);
-  --primary-hover: oklch(0.485 0.05 153);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.946 0.009 85);
-  --accent: oklch(0.925 0.02 145);
-  --muted-foreground: oklch(0.48 0.007 85);
-  --border: oklch(0.925 0.01 85);
-  --warm: oklch(0.67 0.075 38);
-  --warm-soft: oklch(0.934 0.024 42);
-  --overlay: oklch(0.2 0.008 85 / 50%);
-  --sage-soft: oklch(0.938 0.019 145);
+  --background: #FBF9F5;        /* linho cru */
+  --foreground: #2C2A29;        /* carvão quente */
+  --card: #FFFFFF;              /* branco algodão */
+  --primary: #B0603F;           /* terracota escura: botão primário, branco 4,57:1 */
+  --primary-hover: #9A5233;     /* terracota funda */
+  --primary-foreground: #FFFFFF;
+  --primary-text: #8F4A2E;      /* terracota profunda: texto, links, itálico de título */
+  --secondary: #F3F0EA;         /* areia */
+  --accent: #EEF3F0;            /* sálvia clara */
+  --muted-foreground: #6B6661;  /* texto suave */
+  --border: #E8E4DD;            /* cinza fio */
+  --input: #8A847D;             /* cinza contorno */
+  --warm: #C87A5B;              /* terracota: detalhes, nunca texto */
+  --warm-soft: #F4E1D8;         /* terracota clara */
+  --sage: #7A9A8B;              /* sálvia: ícones, nunca texto */
+  --sage-deep: #4E6D5F;
+  --sage-soft: #EEF3F0;
+  --destructive: #A23E33;
+  --overlay: rgba(44, 42, 41, 0.5);
   --hero-scrim: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 30%, color-mix(in oklab, var(--background) 78%, transparent) 41%, transparent 59%);
-  --shadow-soft: 0 12px 40px oklch(0.3 0.025 145 / 5%);
+  --shadow-soft: 0 12px 32px -12px rgba(44, 42, 41, 0.14);
+  --shadow-featured: 0 24px 48px -16px rgba(44, 42, 41, 0.18);
 }
 * { border-color: var(--border); }
 html { scroll-behavior: smooth; scroll-padding-top: 32px; }
@@ -294,3 +302,87 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .legal a { color: var(--primary); }
 .legal-updated { font-style: italic; font-size: 12px !important; }
 .legal-back { display: inline-block; margin-top: 40px; font-size: 13px; }
+
+/* ---------- Ninho Sereno v1.0: tipografia, texto em terracota profunda, raios e legibilidade ---------- */
+h1,h2,h3 { font-weight: 600; }
+.brand-name { font-weight: 600; }
+.eyebrow { color: var(--primary-text); font-size: 12px; letter-spacing: 0.12em; font-weight: 600; }
+.hero-badge { font-size: 11px; color: var(--primary-text); }
+.hero h1 em, .section-heading h2 em, .story-intro h2 em, .sheet-intro h2 em, .offer-intro h2 em { color: var(--primary-text); font-style: italic; font-weight: 600; }
+.hero h1 { font-size: 52px; line-height: 1.12; }
+.hero-description { font-size: 18px; line-height: 1.6; }
+.hero-terms { margin-top: 12px; font-size: 13px; font-weight: 500; color: var(--foreground); }
+.hero-micro { font-size: 13px; }
+.hero-micro svg { width: 14px; height: 14px; color: var(--sage-deep); }
+.hero-note { font-size: 12px; }
+.purchase-button { border-radius: 12px; font-size: 16px; font-weight: 600; min-height: 56px; }
+.header-button { border-radius: 12px; min-height: 44px; }
+.benefit { font-size: 14px; }
+.benefit svg, .brand svg, .price-seals svg { color: var(--primary); }
+.section-heading h2, .story-intro h2, .sheet-intro h2 { font-size: 40px; }
+.section-heading p, .story-text p, .sheet-intro > p, .offer-intro p { font-size: 17px; line-height: 1.7; }
+.feature-list li { font-size: 15px; line-height: 1.65; }
+.positive .feature-list svg, .sheet-intro .feature-list svg, .offer-intro .feature-list svg { color: var(--sage-deep); }
+.comparison-card, .pillar, .creators-card, .testimonial, .sheet-mock, .sheet-print, .cookie-banner { border-radius: 16px; }
+.comparison-card.positive { border-color: var(--warm); }
+.comparison-label, .pillar-number { font-size: 11px; }
+.pillar-icon { color: var(--sage-deep); }
+.pillar:nth-child(2) .pillar-icon, .pillar:nth-child(4) .pillar-icon { color: var(--primary-text); }
+.pillar-tag { color: var(--primary-text); font-size: 13px; font-weight: 600; }
+.pillar p { font-size: 15px; line-height: 1.7; }
+.pillar h3 { font-size: 20px; min-height: 54px; }
+.price-card { border-radius: 24px; border-color: var(--warm); box-shadow: var(--shadow-featured); }
+.price-badge { border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.price-prefix { font-size: 14px; }
+.installments { font-size: 14px; line-height: 1.6; }
+.price-anchor { font-size: 17px; }
+.payment-micro, .price-seals { font-size: 12px; }
+.offer-note { margin-top: 28px; text-align: center; font-size: 12px; line-height: 1.6; color: var(--muted-foreground); }
+.guarantee p { font-size: 16px; line-height: 1.75; }
+.guarantee p + p { margin-top: 8px; color: var(--foreground); font-weight: 500; }
+.faq-question { font-size: 16px; }
+.faq-answer { font-size: 15px; line-height: 1.75; }
+.footer-message, .footer-copyright, .footer-disclaimer, .footer-info { font-size: 12px; }
+.footer-links a:hover, .creators-link, .cookie-banner a, .legal a { color: var(--primary-text); }
+.sheet-mock { margin: 0; }
+.sheet-mock-tag { color: var(--primary-text); }
+.sheet-mock-title svg { color: var(--primary); }
+.sheet-mock-title, .sheet-mock-row { font-size: 14px; }
+.sheet-mock-qty { font-size: 13px; }
+.sheet-mock-progress-label, .sheet-mock-foot { font-size: 12px; }
+.story-signature { font-size: 13px; }
+.photo-caption { font-size: 13px; }
+
+/* Como funciona */
+.steps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+.step-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--warm-soft); color: var(--primary-text); display: grid; place-items: center; margin-bottom: 18px; }
+.step-icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.step-number { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+.step h3 { font-size: 20px; line-height: 1.35; margin-top: 8px; }
+.step p { margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--muted-foreground); }
+
+@media (max-width: 1000px) {
+  .hero h1 { font-size: 44px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 36px; line-height: 1.17; }
+  .hero-description { font-size: 16px; line-height: 1.65; }
+  .hero-badge { font-size: 10px; }
+  .hero-micro { font-size: 12px; }
+  .header-button { font-size: 13px; height: auto; min-height: 44px; padding-inline: 12px; }
+  .benefit { font-size: 12px; }
+  .section-heading h2, .story-intro h2, .sheet-intro h2 { font-size: 30px; }
+  .offer-intro h2 { font-size: 32px; }
+  .section-heading p, .story-text p, .sheet-intro > p, .offer-intro p { font-size: 16px; }
+  .feature-list li { font-size: 15px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .pillar h3 { min-height: 0; }
+  .pillar p { font-size: 15px; }
+  .pillar-number, .pillar-tag { font-size: 12px; }
+  .faq-question { font-size: 16px; }
+  .purchase-button { font-size: 15px; }
+  .price { font-size: 60px; }
+}
